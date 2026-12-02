@@ -25,31 +25,19 @@ class MemberApiPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Members')),
-      body: FutureBuilder<List<dynamic>>(future: fetchMembers(),builder:context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Center(child: CircularProgressIndicator());
-        } else if (snapshot.hasError) {
-          return Center(child: Text('Error: ${snapshot.error}'));
-        } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
-          return const Center(child: Text('No members found.'));
-        } else {
-          List<dynamic> members = snapshot.data!;
-          return ListView.builder(
-            itemCount: members.length,
-            itemBuilder: (context, snapshot) {
-              if(snapshot.connectionState == ConnectionState.waiting) {
-                return const Text('Loading...');
-            }
-            if(snapshot.hasError) {
-                return Text('Error: ${snapshot.error}');
-            }
-            final members = snapshot.data!;
-            return Text('間違っています。');
-          ); 
-            },
-          );
-        }
-      }
+      body: FutureBuilder<List<dynamic>>(
+        future: fetchMembers(),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          if (snapshot.hasError) {
+            return Center(child: Text('ERROR: ${snapshot.error}'));
+          }
+          final members = snapshot.data!;
+          return Center(child: Text('${members.length}件'));
+        },
+      ),
     );
   }
 }
