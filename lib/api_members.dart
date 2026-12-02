@@ -35,7 +35,13 @@ class MemberApiPage extends StatelessWidget {
             return Center(child: Text('ERROR: ${snapshot.error}'));
           }
           final members = snapshot.data!;
-          return Center(child: Text('${members.length}件'));
+                    return ListView.builder(
+            itemCount: members.length,
+            itemBuilder: (context, index) {
+              final member = members[index];
+              return ListTile(title: Text(member['name'] as String));
+            },
+          );
         },
       ),
     );
